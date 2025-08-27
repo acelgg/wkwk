@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Audio Autoplay</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding-top: 100px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #0a3d62, #000428);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 8px rgba(0, 162, 255, 0.4); /* efek glow lembut */
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #1e6091, #000000);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 162, 255, 0.6); /* glow lebih kuat saat hover */
+  }
+
+  /* Glow aktif saat musik nyala */
+  .active-glow {
+    box-shadow: 0 0 18px rgba(0, 162, 255, 0.8), 
+                0 0 30px rgba(0, 162, 255, 0.5);
+  }
+</style>
+</head>
+<body>
+
+<audio id="myAudio" loop>
+  <source src="https://files.catbox.moe/jxes82.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<button id="toggleBtn">PLAY MUSIC NYA CEL</button>
+
+<script>
+  var audio = document.getElementById("myAudio");
+  var btn = document.getElementById("toggleBtn");
+  var isPlaying = false;
+
+  btn.addEventListener("click", function() {
+    if (!isPlaying) {
+      audio.play();
+      btn.textContent = "MATIKAN SOUND NYA CEL";
+      btn.classList.add("active-glow");
+      isPlaying = true;
+    } else {
+      audio.pause();
+      btn.textContent = "PLAY MUSIC NYA CEL";
+      btn.classList.remove("active-glow");
+      isPlaying = false;
+    }
+  });
+</script>
+
+</body>
+</html>
